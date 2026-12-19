@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background: #f1f4f9;
+}
+
+/* LEFT SIDEBAR - 30% */
+.sidebar {
+    width: 30%;
+    background: #172554;
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #60a5fa;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 18px;
+    margin: 12px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu li:hover,
+.menu li.active {
+    background: #df4190;
+}
+
+/* RIGHT CONTENT - 70% */
+.main-content {
+    width: 70%;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.content-box {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    min-height: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.content-box h1 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+.content-box p {
+    font-size: 17px;
+    margin: 15px 0;
+    color: #444;
+}
+
+.welcome {
+    color: #7cdcff;
+    margin-bottom: 20px;
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        width: 35%;
+        padding: 15px 8px;
+    }
+
+    .main-content {
+        width: 65%;
+        padding: 15px;
+    }
+
+    .menu li {
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .content-box {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE MENU -->
+<div class="sidebar">
+
+    <h2>MY DASHBOARD</h2>
+
+    <ul class="menu">
+        <li class="active" onclick="showPage('profile', this)">
+            👤 My Profile
+        </li>
+
+        <li onclick="showPage('attendance', this)">
+            📅 My Attendance
+        </li>
+
+        <li onclick="showPage('family', this)">
+            🏠 My Family
+        </li>
+
+        <li onclick="showPage('relatives', this)">
+            👨‍👩‍👧 My Relatives
+        </li>
+
+        <li onclick="showPage('closeones', this)">
+            ❤️ My Close Ones
+        </li>
+    </ul>
+
+</div>
+
+<!-- RIGHT SIDE CONTENT -->
+<div class="main-content">
+
+    <div class="content-box" id="content">
+
+        <h1 class="welcome">Welcome to My Dashboard!</h1>
+
+        <p>Select any option from the left menu to view your information.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+function showPage(page, element) {
+
+    let content = document.getElementById("content");
+
+    // Remove active class from all menu items
+    document.querySelectorAll(".menu li").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    // Highlight clicked menu
+    element.classList.add("active");
+
+    // Display selected information
+    if (page === "profile") {
+
+        content.innerHTML = `
+            <h1>👤 My Profile</h1>
+            <p><b>Name:</b> VARSHINI PRIYA REDDY WIFE OF JAGAN</p>
+            <p><b>Age:</b> 17</p>
+            <p><b>Email:</b> varshinireddy722@gmail.com</p>
+            <p><b>Phone:</b> Your Phone Number</p>
+            <p><b>Address:</b> Your Address</p>
+        `;
+
+    }
+
+    else if (page === "attendance") {
+
+        content.innerHTML = `
+            <h1>📅 My Attendance</h1>
+            <p><b>Total Working Days:</b> 25</p>
+            <p><b>Present Days:</b> 22</p>
+            <p><b>Absent Days:</b> 3</p>
+            <p><b>Attendance Percentage:</b> 88%</p>
+        `;
+
+    }
+
+    else if (page === "family") {
+
+        content.innerHTML = `
+            <h1>🏠 My Family</h1>
+            <p><b>nanna:</b> NAGIREDDY</p>
+            <p><b>mavaya:</b>SHIVA</p>
+            <p><b>amma,athamma:</b>SANDHYA</p>
+            <p><b>my hubby:</b> JAGAN MOHAN SRI DEVI NAGIREDDY</p>
+              <p><b>wife of jagan:</b>VARSHINI PRIYA REDDY</p>
+                <p><b>Brother:</b>SRINIVAS REDDY</p>
+                 <p><b>Adapadchu:</b>BINDHU</p>
+        `;
+
+    }
+
+    else if (page === "relatives") {
+
+        content.innerHTML = `
+            <h1>👨‍👩‍👧 My Relatives</h1>
+            <p><b>Uncle:</b> Uncle Name</p>
+            <p><b>Aunt:</b> Aunt Name</p>
+            <p><b>Cousins:</b> Cousin Names</p>
+        `;
+
+    }
+
+    else if (page === "closeones") {
+
+        content.innerHTML = `
+            <h1>❤️ My Close Ones</h1>
+            <p><b>Best Friend:</b> ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ CHINNUUUU❤️ ❤️ ❤️ ❤️ ❤️ </p>
+            <p><b>Close Friend:</b> Uma</p>
+            <p><b>Special Person:</b> Alekhya</p>
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
